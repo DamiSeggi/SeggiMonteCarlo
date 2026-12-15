@@ -1115,4 +1115,4 @@ repair = ["scikit-learn (>=1.0)", "scipy (>=1.6.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "eb4a7cbb8431c8182c4fbc2e30fbb267e77079d17e9bc96c2f8a181bf8dde98c"
+content-hash = "35faff6932994d86be9bf41d487616eb9bef29903f3ce8e2f2dbfda08af0cce1"
