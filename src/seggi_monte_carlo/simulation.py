@@ -23,4 +23,4 @@ def simulate():
 
 
 if __name__ == "__main__":
-    print(f"Predicted BTC Price in one month: {simulate()}")
+    print(f"Predicted BTC Price in 30 days: {simulate()}")

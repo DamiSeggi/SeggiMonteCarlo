@@ -33,11 +33,11 @@ def evaluate():
         variance
     )  # volatility per day: standard deviation of daily log returns
 
-    return trend, volatility
+    return trend, volatility  # Return trend and volatility per day
 
 
 if __name__ == "__main__":
     trend, volatility = evaluate()
-    print("Trend & Volatility over the last 5 years")
+    print("Daily Trend & Volatility over the last 5 years")
     print(f"Trend (per day): {trend} ({trend * 100} %)")
     print(f"Volatility (per day): {volatility} ({volatility * 100} %)")

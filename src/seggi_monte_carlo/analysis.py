@@ -6,7 +6,7 @@ from .simulation import simulate
 def analyse():
     iterations = []
 
-    for _ in range(1000):
+    for _ in range(10_000):
         iterations.append(simulate())  # Add simulations to a list
 
     quantiles = pd.Series(iterations).quantile(
@@ -16,4 +16,5 @@ def analyse():
 
 
 if __name__ == "__main__":
+    print("Quantiles from 10,000 BTC price simulations (30-day horizon):")
     print(analyse())
