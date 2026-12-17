@@ -1,14 +1,7 @@
 import math
-from pathlib import Path
-
-import pandas as pd
-
-CSV_PATH = Path("data/raw/btc_daily.csv")
 
 
-def evaluate():
-
-    df = pd.read_csv(CSV_PATH)  # load BTC daily prices CSV
+def evaluate(df):
 
     prices = df["Close"]  # closing prices only
 
@@ -37,7 +30,10 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    trend, volatility = evaluate()
+    from .data import load_btc_data
+
+    df, _ = load_btc_data()
+    trend, volatility = evaluate(df)
     print("Daily Trend & Volatility over the last 5 years")
     print(f"Trend (per day): {trend} ({trend * 100} %)")
     print(f"Volatility (per day): {volatility} ({volatility * 100} %)")
