@@ -26,7 +26,7 @@ def run_simulation(start_price, trend, volatility):
     quantiles = pd.Series(iterations).quantile(
         [0.10, 0.25, 0.50, 0.75, 0.90]
     )  # Extract 10%-90% quantiles from simulation iterations
-    return quantiles
+    return quantiles, iterations
 
 
 if __name__ == "__main__":
