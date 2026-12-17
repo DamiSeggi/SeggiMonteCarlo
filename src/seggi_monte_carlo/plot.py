@@ -3,13 +3,11 @@ import matplotlib.pyplot as plt
 
 def visualize_distribution(
     iterations, start_price
-):  # Plot histogram of simulated prices
-    plt.hist(iterations, bins=50, edgecolor="black")
-    plt.axvline(
-        start_price, color="red", linestyle="--", label=f"Start: ${start_price:,.0f}"
-    )  # Mark current BTC start price
-    plt.legend()  # Show legend for start price line
-    plt.title("BTC Price Simulation (30 Days, 10,000 Runs)")
-    plt.xlabel("Simulated BTC Price ($)")
-    plt.ylabel("Frequency")
-    plt.show()  # Display the plot window
+):  # Plot simulated BTC price paths over 30 days
+    for path in iterations[:200]:
+        plt.plot(path, alpha=0.5)
+
+    plt.title(f"BTC Price Simulation (30 Days | Start: ${start_price:,.0f})")
+    plt.xlabel("Days")
+    plt.ylabel("BTC Price ($)")
+    plt.show()

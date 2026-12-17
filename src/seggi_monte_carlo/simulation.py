@@ -6,27 +6,31 @@ PREDICTION_HORIZON_DAYS = 30  # One month horizon
 
 
 def iterate_once(start_price, trend, volatility):
+    path = [start_price]
     price = start_price
     for _ in range(PREDICTION_HORIZON_DAYS):
         daily_return = random.gauss(
             trend, volatility
         )  # Random daily return around trend with volatility
         price = price * (1 + daily_return)
-    return price
+        path.append(price)
+    return path, price
 
 
 def run_simulation(start_price, trend, volatility):
-    iterations = []
+    iterationsPath = []
+    iterationsPrices = []
 
-    for _ in range(10_000):
-        iterations.append(
-            iterate_once(start_price, trend, volatility)
-        )  # Add simulations to a list
+    for _ in range(200):
+        path, price = iterate_once(start_price, trend, volatility)
+        iterationsPath.append(path)
+        iterationsPrices.append(price)
+        # Add simulations to a list
 
-    quantiles = pd.Series(iterations).quantile(
+    quantiles = pd.Series(iterationsPrices).quantile(
         [0.10, 0.25, 0.50, 0.75, 0.90]
     )  # Extract 10%-90% quantiles from simulation iterations
-    return quantiles, iterations
+    return quantiles, iterationsPath
 
 
 if __name__ == "__main__":
@@ -36,5 +40,5 @@ if __name__ == "__main__":
     df, start_price = load_btc_data()
     trend, volatility = evaluate(df)
     quantiles, _ = run_simulation(start_price, trend, volatility)
-    print("Quantiles from 10,000 BTC price simulations (30-day horizon):")
+    print("Quantiles from 200 BTC price simulations (30-day horizon):")
     print(quantiles)
