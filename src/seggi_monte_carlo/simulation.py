@@ -3,6 +3,7 @@ import random
 import pandas as pd
 
 PREDICTION_HORIZON_DAYS = 30  # One month horizon
+ITERATIONS = 200  # Simulation iterations
 
 
 def iterate_once(start_price, trend, volatility):
@@ -21,7 +22,7 @@ def run_simulation(start_price, trend, volatility):
     iterationsPath = []
     iterationsPrices = []
 
-    for _ in range(200):
+    for _ in range(ITERATIONS):
         path, price = iterate_once(start_price, trend, volatility)
         iterationsPath.append(path)
         iterationsPrices.append(price)

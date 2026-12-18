@@ -16,7 +16,7 @@ def load_btc_data():
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
 
-    start_price = df["Close"].iloc[-1]  # Read latest price from CSV
+    start_price = df["Close"].iloc[-1]  # Read latest price from df
     return df, start_price
 
 
