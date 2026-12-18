@@ -19,7 +19,7 @@ This project demonstrates how to model and simulate future asset prices based on
 ## Technology
 
 **Core:**
-- Python 3.13+ & Poetry
+- Python 3.14+ & Poetry
 - `yfinance` (Historical BTC-USD market data)
 - `pandas` (`DataFrame` data handling & quantile calculation)
 - `matplotlib` (Price path visualization)
